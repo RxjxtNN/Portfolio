@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="scroll-container">
+    <!-- Hero Tile -->
+    <div class="tile hero-tile">
+        <div class="hero-content">
+            <h1 class="name">{{ resume.name }}</h1>
+            <p class="title">AI Solution Architect | CS Major in AI</p>
+            <div class="contact-info">
+                <a href="mailto:{{ resume.contact.email }}" class="contact-link">
+                    <span class="icon">✉</span> {{ resume.contact.email }}
+                </a>
+                <span class="separator">|</span>
+                <span class="contact-item">
+                    <span class="icon">📍</span> {{ resume.contact.location }}
+                </span>
+                <span class="separator">|</span>
+                <span class="contact-item">
+                    <span class="icon">📞</span> {{ resume.contact.phone }}
+                </span>
+                <span class="separator">|</span>
+                <a href="https://{{ resume.contact.github }}" target="_blank" class="contact-link">
+                    <span class="icon">💻</span> {{ resume.contact.github }}
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Tile -->
+    <div class="tile summary-tile">
+        <div class="content-wrapper">
+            <h2>Professional Summary</h2>
+            <p>{{ resume.summary }}</p>
+        </div>
+    </div>
+
+    <!-- Skills Tile -->
+    <div class="tile skills-tile">
+        <div class="content-wrapper">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <div class="tags">
+                        {% for skill in resume.skills.languages %}
+                        <span class="tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Backend & Web</h3>
+                    <div class="tags">
+                        {% for skill in resume.skills.backend_web %}
+                        <span class="tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Core Competencies</h3>
+                    <div class="tags">
+                        {% for skill in resume.skills.core_competencies %}
+                        <span class="tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Tools & Libraries</h3>
+                    <div class="tags">
+                        {% for skill in resume.skills.tools_libraries %}
+                        <span class="tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Experience Tile -->
+    <div class="tile experience-tile">
+        <div class="content-wrapper">
+            <h2>Professional Experience</h2>
+            <div class="timeline">
+                {% for job in resume.experience %}
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="role-company">
+                            <div class="company-logo-wrapper">
+                                {% if job.logo %}
+                                <img src="{{ job.logo }}" alt="{{ job.company }} Logo" class="company-logo">
+                                {% endif %}
+                                <h3>{{ job.company }}</h3>
+                            </div>
+                            <span class="role">{{ job.role }}</span>
+                        </div>
+                        <div class="meta">
+                            <span class="location">{{ job.location }}</span>
+                            <span class="period">{{ job.period }}</span>
+                        </div>
+                    </div>
+                    <ul class="details-list">
+                        {% for detail in job.details %}
+                        <li>{{ detail }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Tile -->
+    <div class="tile projects-tile">
+        <div class="content-wrapper">
+            <h2>Key Projects</h2>
+            <div class="projects-grid">
+                {% for project in resume.projects %}
+                <div class="project-card">
+                    <h3>{{ project.title }}</h3>
+                    <div class="tags">
+                        {% for tech in project.technologies %}
+                        <span class="tag">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                    <ul class="details-list">
+                        {% for detail in project.details %}
+                        <li>{{ detail }}</li>
+                        {% endfor %}
+                    </ul>
+                    <a href="{{ project.link }}" target="_blank" class="project-link">View on GitHub →</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Education Tile -->
+    <div class="tile education-tile">
+        <div class="content-wrapper">
+            <h2>Education</h2>
+            {% for edu in resume.education %}
+            <div class="education-item">
+                <div class="education-header">
+                    <div class="company-logo-wrapper">
+                        {% if edu.logo %}
+                        <img src="{{ edu.logo }}" alt="{{ edu.institution }} Logo" class="company-logo">
+                        {% endif %}
+                        <h3>{{ edu.institution }}</h3>
+                    </div>
+                    <span class="period">{{ edu.period }}</span>
+                </div>
+                <p class="degree">{{ edu.degree }}</p>
+                <p class="location">{{ edu.location }}</p>
+                <p class="coursework"><strong>Relevant Coursework:</strong> {{ edu.coursework }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Leadership Tile -->
+    <div class="tile leadership-tile">
+        <div class="content-wrapper">
+            <h2>Leadership & Activities</h2>
+            {% for item in resume.leadership %}
+            <div class="leadership-item">
+                <div class="leadership-header">
+                    <h3>{{ item.role }} | {{ item.organization }}</h3>
+                    <span class="period">{{ item.period }}</span>
+                </div>
+                <ul class="details-list">
+                    {% for detail in item.details %}
+                    <li>{{ detail }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+            <footer class="footer">
+                <p>&copy; 2025 {{ resume.name }}. Designed with Apple Aesthetics.</p>
+            </footer>
+        </div>
+    </div>
+</div>
+{% endblock %}
